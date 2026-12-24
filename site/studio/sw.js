@@ -1,0 +1,5 @@
+// Garde l'appli utilisable sans Internet. Le réseau passe d'abord, pour toujours avoir la dernière version.
+const V = 'meetracks-3';
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(['./', 'index.html', 'style.css', 'js/app.js', 'js/engine.js', 'js/dsp.js', 'js/worklet.js', 'js/offline.js', 'js/store.js', 'js/sounds.js', 'js/ideas.js', 'js/lame.js', 'js/mp3.js', 'fonts/sora.woff2', 'fonts/unbounded.woff2', 'icon.svg', 'icon-192.png', 'manifest.json'])).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== V).map(n => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => { if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return; e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(V).then(x => x.put(e.request, c)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }))); });

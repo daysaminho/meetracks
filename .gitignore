@@ -1,0 +1,5 @@
+node_modules/
+logiciel/app/
+logiciel/sortie/
+.vercel/
+*.exe

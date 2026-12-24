@@ -1,0 +1,1 @@
+{"name":"meetracks","productName":"MeeTracks","version":"1.0.0","description":"MeeTracks, le studio de MeeTunes","author":"MeeTunes","main":"main.js","private":true,"devDependencies":{"electron":"^45.8.2","electron-builder":"^26.18.0"}}

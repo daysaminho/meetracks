@@ -1,0 +1,7 @@
+appId: com.meetunes.meetracks
+productName: MeeTracks
+electronLanguages: [fr, en-US]
+files: [main.js, package.json, app/**/*]
+directories: { output: sortie, buildResources: ressources }
+win: { target: [{ target: nsis, arch: [x64] }], icon: ressources/icon.png }
+nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, createDesktopShortcut: true, createStartMenuShortcut: true, installerLanguages: [fr_FR], language: 1036, deleteAppDataOnUninstall: false, artifactName: Installer-MeeTracks.exe }
